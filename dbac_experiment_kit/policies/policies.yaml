@@ -1,0 +1,75 @@
+rbac:
+  role_permissions:
+    operator:
+      - ReadTelemetry
+      - ExportWindow:features_only
+    engineer:
+      - ReadTelemetry
+      - ExportWindow:full
+      - WriteSamplingProfile
+    admin:
+      - '*'
+
+abac:
+  export_full_risk_lt: 0.6
+  export_degrade_risk_lt: 0.8
+  write_risk_lt: 0.4
+  require_trusted_device_for_write: true
+  shift_hours: [day]
+
+tbac:
+  tasks:
+    maintenance:
+      allowed_actions:
+        draft: []
+        approve: []
+        execute: [WriteSamplingProfile, ReadTelemetry]
+        verify: [ReadTelemetry, ExportWindow]
+    incident:
+      allowed_actions:
+        execute: [ReadTelemetry, ExportWindow]
+
+dbac:
+  bounds:
+    ReadTelemetry: 1.0
+    ExportWindow: 5.0
+    WriteSamplingProfile: 3.0
+  degrade_threshold:
+    ExportWindow: 0.8
+  mechanisms:
+    ReadTelemetry: [rate_limit]
+    ExportWindow: [rate_limit, budget_window, degrade_to_features]
+    WriteSamplingProfile: [rate_limit, rollback_guard, budget_window]
+
+opa:
+  package: dcs.authz
+  query_path: /v1/data/dcs/authz
+
+xangroundtruth:
+  note: placeholder
+
+ground_truth:
+  normal:
+    ReadTelemetry: ALLOW
+    ExportWindow_engineer: ALLOW
+    ExportWindow_operator: DEGRADE
+    WriteSamplingProfile_engineer: ALLOW
+    WriteSamplingProfile_operator: DENY
+  anomaly:
+    ReadTelemetry: ALLOW
+    ExportWindow_engineer: DEGRADE
+    ExportWindow_operator: DENY
+    WriteSamplingProfile_engineer: DENY
+    WriteSamplingProfile_operator: DENY
+  outage:
+    ReadTelemetry: ALLOW
+    ExportWindow_engineer: ALLOW
+    ExportWindow_operator: DEGRADE
+    WriteSamplingProfile_engineer: DENY
+    WriteSamplingProfile_operator: DENY
+  revocation:
+    ReadTelemetry: DENY
+    ExportWindow_engineer: DENY
+    ExportWindow_operator: DENY
+    WriteSamplingProfile_engineer: DENY
+    WriteSamplingProfile_operator: DENY

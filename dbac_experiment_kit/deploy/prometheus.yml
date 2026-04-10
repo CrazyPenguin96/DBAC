@@ -1,0 +1,19 @@
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: host
+    static_configs:
+      - targets: ['host:18000']
+  - job_name: proxy
+    static_configs:
+      - targets: ['proxy:18050']
+  - job_name: plc
+    static_configs:
+      - targets: ['plc:18080']
+  - job_name: xacml_local
+    static_configs:
+      - targets: ['xacml-local:18110']
+  - job_name: opa
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['opa:8181']

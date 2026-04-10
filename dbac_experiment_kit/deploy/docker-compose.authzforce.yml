@@ -1,0 +1,10 @@
+services:
+  # 可选：正式论文对比时，把 xacml-local 替换成真实 AuthzForce RESTful PDP。
+  # 官方/社区镜像近年仍可用：authzforce/restful-pdp（Docker Hub 最近 9 个月有更新），
+  # AuthzForce Server/RESTful PDP 项目仍在 GitHub 维护。citeturn451529search5turn615438search0
+  authzforce:
+    image: authzforce/restful-pdp:7.1.0
+    container_name: dbac-authzforce
+    ports:
+      - "18120:8080"
+    networks: [expnet]

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "p_allow_read_line1",
+    "effect": "Permit",
+    "target": {
+      "op": "read",
+      "object": "/plant1/line1/*"
+    },
+    "cond": {
+      "true": true
+    },
+    "obligations": [
+      "audit:basic"
+    ],
+    "priority": 1
+  }
+]

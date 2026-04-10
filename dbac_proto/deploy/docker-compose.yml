@@ -1,0 +1,43 @@
+services:
+  host:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ../:/app
+    environment:
+      - HOST_SIGN_SK_B64=${HOST_SIGN_SK_B64}
+      - HOST_VERIFY_VK_B64=${HOST_VERIFY_VK_B64}
+    command: >
+      bash -lc "pip install -r requirements.txt &&
+      uvicorn host.app:app --host 0.0.0.0 --port 18000"
+    ports:
+      - "18000:18000"
+
+  plc:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ../:/app
+    command: >
+      bash -lc "pip install -r requirements.txt &&
+      uvicorn plc.server:app --host 0.0.0.0 --port 18080"
+    ports:
+      - "18080:18080"
+
+  proxy:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ../:/app
+      - proxy_logs:/var/log
+    command: >
+      bash -lc "pip install -r requirements.txt &&
+      uvicorn proxy.app:app --host 0.0.0.0 --port 18050"
+    depends_on:
+      - host
+      - plc
+    ports:
+      - "18050:18050"
+
+volumes:
+  proxy_logs:

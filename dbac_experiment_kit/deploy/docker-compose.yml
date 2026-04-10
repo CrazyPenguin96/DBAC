@@ -1,0 +1,137 @@
+services:
+  host:
+    image: python:3.11-slim
+    container_name: dbac-host
+    working_dir: /app
+    volumes:
+      - ../:/app
+    environment:
+      AUTHZ_MODE: ${AUTHZ_MODE:-dbac}
+      TOKEN_SECRET: ${TOKEN_SECRET:-demo-secret-change-me}
+      TOKEN_TTL_SEC: ${TOKEN_TTL_SEC:-60}
+      OPA_URL: http://opa:8181
+      OPA_ENABLED: ${OPA_ENABLED:-0}
+      XACML_URL: http://xacml-local:18110
+      XACML_REMOTE_ENABLED: ${XACML_REMOTE_ENABLED:-0}
+      DBAC_MECHANISM_PROFILE: ${DBAC_MECHANISM_PROFILE:-default}
+      DBAC_DISABLED_MECHANISMS: ${DBAC_DISABLED_MECHANISMS:-}
+      DBAC_W_READ_SENSITIVITY: ${DBAC_W_READ_SENSITIVITY:-0.2}
+      DBAC_W_READ_RISK: ${DBAC_W_READ_RISK:-0.8}
+      DBAC_W_EXPORT_MINUTES: ${DBAC_W_EXPORT_MINUTES:-1.0}
+      DBAC_W_EXPORT_RISK: ${DBAC_W_EXPORT_RISK:-2.0}
+      DBAC_W_WRITE_SENSITIVITY: ${DBAC_W_WRITE_SENSITIVITY:-1.5}
+      DBAC_W_WRITE_RISK: ${DBAC_W_WRITE_RISK:-3.0}
+      DBAC_LOW_BUDGET_PENALTY: ${DBAC_LOW_BUDGET_PENALTY:-1.2}
+      DBAC_ANOMALY_PENALTY: ${DBAC_ANOMALY_PENALTY:-1.5}
+      DBAC_REVOKED_PENALTY: ${DBAC_REVOKED_PENALTY:-10.0}
+      DBAC_MITIGATION_RATE_LIMIT: ${DBAC_MITIGATION_RATE_LIMIT:-0.3}
+      DBAC_MITIGATION_BUDGET_WINDOW: ${DBAC_MITIGATION_BUDGET_WINDOW:-0.4}
+      DBAC_MITIGATION_DEGRADE: ${DBAC_MITIGATION_DEGRADE:-0.8}
+      DBAC_MITIGATION_ROLLBACK_GUARD: ${DBAC_MITIGATION_ROLLBACK_GUARD:-0.7}
+    command: >
+      bash -lc "pip install -r requirements.txt &&
+      uvicorn --app-dir /app host.app:app --host 0.0.0.0 --port 18000"
+    ports:
+      - "18000:18000"
+    networks: [expnet]
+
+  proxy:
+    image: python:3.11-slim
+    container_name: dbac-proxy
+    working_dir: /app
+    volumes:
+      - ../:/app
+      - proxy_logs:/var/log
+    environment:
+      HOST_URL: http://host:18000
+      PLC_URL: http://plc:18080
+      TOKEN_SECRET: ${TOKEN_SECRET:-demo-secret-change-me}
+      RE_EVAL_MODE: ${RE_EVAL_MODE:-hybrid}
+      RE_EVAL_SEC: ${RE_EVAL_SEC:-30}
+      REVOCATION_REFRESH_SEC: ${REVOCATION_REFRESH_SEC:-0}
+      RATE_LIMIT_QPS: ${RATE_LIMIT_QPS:-40}
+      PROXY_ENABLE_RATE_LIMIT: ${PROXY_ENABLE_RATE_LIMIT:-1}
+      PROXY_ENABLE_BUDGET: ${PROXY_ENABLE_BUDGET:-1}
+      ENFORCE_NATIVE_OBLIGATIONS: ${ENFORCE_NATIVE_OBLIGATIONS:-1}
+      BUDGET_CAPACITY: ${BUDGET_CAPACITY:-100}
+      BUDGET_RECHARGE_PER_SEC: ${BUDGET_RECHARGE_PER_SEC:-0.5}
+      PROXY_LOG_PATH: /var/log/dbac_proxy.jsonl
+    command: >
+      bash -lc "pip install -r requirements.txt &&
+      uvicorn --app-dir /app proxy.app:app --host 0.0.0.0 --port 18050"
+    depends_on: [host, plc]
+    ports:
+      - "18050:18050"
+    networks: [expnet]
+
+  plc:
+    image: python:3.11-slim
+    container_name: dbac-plc
+    working_dir: /app
+    volumes:
+      - ../:/app
+    command: >
+      bash -lc "pip install -r requirements.txt &&
+      uvicorn --app-dir /app plc.server:app --host 0.0.0.0 --port 18080"
+    ports:
+      - "18080:18080"
+    networks: [expnet]
+
+  xacml-local:
+    image: python:3.11-slim
+    container_name: dbac-xacml-local
+    working_dir: /app
+    volumes:
+      - ../:/app
+    command: >
+      bash -lc "pip install -r requirements.txt &&
+      uvicorn --app-dir /app xacml.local_pdp:app --host 0.0.0.0 --port 18110"
+    ports:
+      - "18110:18110"
+    networks: [expnet]
+
+  opa:
+    image: openpolicyagent/opa:latest
+    container_name: dbac-opa
+    command:
+      - "run"
+      - "--server"
+      - "--addr=0.0.0.0:8181"
+      - "/policy/policy.rego"
+    volumes:
+      - ../opa:/policy
+    ports:
+      - "8181:8181"
+    networks: [expnet]
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: dbac-prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+    ports:
+      - "9090:9090"
+    networks: [expnet]
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: dbac-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
+    ports:
+      - "3000:3000"
+    depends_on: [prometheus]
+    networks: [expnet]
+
+volumes:
+  proxy_logs:
+
+networks:
+  expnet:

@@ -1,0 +1,59 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {"type": "prometheus", "uid": "-- Grafana --"},
+      "fieldConfig": {"defaults": {}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "id": 1,
+      "targets": [{"expr": "sum by (service,model,action,decision) (rate(authz_requests_total[1m]))", "legendFormat": "{{service}}/{{model}}/{{action}}/{{decision}}", "refId": "A"}],
+      "title": "Requests per second",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "-- Grafana --"},
+      "fieldConfig": {"defaults": {}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "id": 2,
+      "targets": [{"expr": "histogram_quantile(0.95, sum by (le,service,model,action,stage) (rate(authz_latency_seconds_bucket[1m])))", "legendFormat": "{{service}}/{{model}}/{{action}}/{{stage}}", "refId": "A"}],
+      "title": "p95 latency (s)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "-- Grafana --"},
+      "fieldConfig": {"defaults": {}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "id": 3,
+      "targets": [{"expr": "sum by (model,cache_name,result) (rate(authz_cache_total[1m]))", "legendFormat": "{{model}}/{{cache_name}}/{{result}}", "refId": "A"}],
+      "title": "Cache hit / miss",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "-- Grafana --"},
+      "fieldConfig": {"defaults": {}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "id": 4,
+      "targets": [{"expr": "sum by (model,trigger_type) (rate(authz_triggers_total[1m]))", "legendFormat": "{{model}}/{{trigger_type}}", "refId": "A"}],
+      "title": "Re-evaluation triggers",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": ["dbac", "iiot", "authz"],
+  "templating": {"list": []},
+  "time": {"from": "now-15m", "to": "now"},
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "DBAC Experiment Overview",
+  "uid": "dbac-overview",
+  "version": 1,
+  "weekStart": ""
+}
