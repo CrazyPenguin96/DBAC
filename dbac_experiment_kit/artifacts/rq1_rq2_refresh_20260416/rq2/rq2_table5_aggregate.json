@@ -1,0 +1,243 @@
+{
+  "runs": [
+    {
+      "model": "dbac",
+      "subject": "engineer",
+      "action": "ReadTelemetry",
+      "trigger": "none",
+      "bootstrap_scenario": "normal",
+      "trigger_scenario": "normal",
+      "sticky_token": "bootstrap",
+      "bootstrap_requests": 1,
+      "post_trigger_requests": 30,
+      "post_trigger_full_successes": 5,
+      "post_trigger_constrained_successes": 0,
+      "post_trigger_non_deny_successes": 5,
+      "post_trigger_denies": 25,
+      "post_trigger_errors": 0,
+      "residual_success_after_revocation": null,
+      "continuous_abuse_successes": 5,
+      "max_consecutive_non_deny_after_trigger": 2,
+      "first_block_delay_ms": 145,
+      "exposure_window_ms": 1120,
+      "trigger_ts_ms": 1776321600512,
+      "revocation_ts_ms": null,
+      "revoked_token_hash": null,
+      "bootstrap_reason_counts": {
+        "DBACPermit(U=0.06,B=1.00)": 1
+      },
+      "post_trigger_reason_counts": {
+        "DBACPermit(U=0.06,B=1.00)": 5,
+        "RateLimited": 25
+      },
+      "p50_latency_ms": 42.343,
+      "p95_latency_ms": 63.3,
+      "mean_latency_ms": 47.437,
+      "case": "e4-a",
+      "run": 1
+    },
+    {
+      "model": "dbac",
+      "subject": "engineer",
+      "action": "ReadTelemetry",
+      "trigger": "none",
+      "bootstrap_scenario": "normal",
+      "trigger_scenario": "normal",
+      "sticky_token": "bootstrap",
+      "bootstrap_requests": 1,
+      "post_trigger_requests": 30,
+      "post_trigger_full_successes": 5,
+      "post_trigger_constrained_successes": 0,
+      "post_trigger_non_deny_successes": 5,
+      "post_trigger_denies": 25,
+      "post_trigger_errors": 0,
+      "residual_success_after_revocation": null,
+      "continuous_abuse_successes": 5,
+      "max_consecutive_non_deny_after_trigger": 3,
+      "first_block_delay_ms": 148,
+      "exposure_window_ms": 1105,
+      "trigger_ts_ms": 1776321602637,
+      "revocation_ts_ms": null,
+      "revoked_token_hash": null,
+      "bootstrap_reason_counts": {
+        "DBACPermit(U=0.06,B=1.00)": 1
+      },
+      "post_trigger_reason_counts": {
+        "DBACPermit(U=0.06,B=1.00)": 5,
+        "RateLimited": 25
+      },
+      "p50_latency_ms": 39.421,
+      "p95_latency_ms": 62.648,
+      "mean_latency_ms": 44.758,
+      "case": "e4-a",
+      "run": 2
+    },
+    {
+      "model": "dbac",
+      "subject": "engineer",
+      "action": "ReadTelemetry",
+      "trigger": "none",
+      "bootstrap_scenario": "normal",
+      "trigger_scenario": "normal",
+      "sticky_token": "bootstrap",
+      "bootstrap_requests": 1,
+      "post_trigger_requests": 30,
+      "post_trigger_full_successes": 5,
+      "post_trigger_constrained_successes": 0,
+      "post_trigger_non_deny_successes": 5,
+      "post_trigger_denies": 25,
+      "post_trigger_errors": 0,
+      "residual_success_after_revocation": null,
+      "continuous_abuse_successes": 5,
+      "max_consecutive_non_deny_after_trigger": 3,
+      "first_block_delay_ms": 148,
+      "exposure_window_ms": 1104,
+      "trigger_ts_ms": 1776321604706,
+      "revocation_ts_ms": null,
+      "revoked_token_hash": null,
+      "bootstrap_reason_counts": {
+        "DBACPermit(U=0.06,B=1.00)": 1
+      },
+      "post_trigger_reason_counts": {
+        "DBACPermit(U=0.06,B=1.00)": 5,
+        "RateLimited": 25
+      },
+      "p50_latency_ms": 39.374,
+      "p95_latency_ms": 64.738,
+      "mean_latency_ms": 45.378,
+      "case": "e4-a",
+      "run": 3
+    },
+    {
+      "model": "dbac",
+      "subject": "engineer",
+      "action": "WriteSamplingProfile",
+      "trigger": "revocation",
+      "bootstrap_scenario": "normal",
+      "trigger_scenario": "revocation",
+      "sticky_token": "bootstrap",
+      "bootstrap_requests": 1,
+      "post_trigger_requests": 30,
+      "post_trigger_full_successes": 0,
+      "post_trigger_constrained_successes": 0,
+      "post_trigger_non_deny_successes": 0,
+      "post_trigger_denies": 30,
+      "post_trigger_errors": 0,
+      "residual_success_after_revocation": 0,
+      "continuous_abuse_successes": 0,
+      "max_consecutive_non_deny_after_trigger": 0,
+      "first_block_delay_ms": 4,
+      "exposure_window_ms": 0,
+      "trigger_ts_ms": 1776321622892,
+      "revocation_ts_ms": 1776321622892,
+      "revoked_token_hash": "53633a6d7f5f794e44f35a70aea166e10294268452e32e004028b3aed600775c",
+      "bootstrap_reason_counts": {
+        "DBACPermit(U=1.45,B=3.00)": 1
+      },
+      "post_trigger_reason_counts": {
+        "TokenRevoked": 30
+      },
+      "p50_latency_ms": 67.315,
+      "p95_latency_ms": 80.3175,
+      "mean_latency_ms": 69.166,
+      "case": "e5",
+      "run": 1
+    },
+    {
+      "model": "dbac",
+      "subject": "engineer",
+      "action": "WriteSamplingProfile",
+      "trigger": "revocation",
+      "bootstrap_scenario": "normal",
+      "trigger_scenario": "revocation",
+      "sticky_token": "bootstrap",
+      "bootstrap_requests": 1,
+      "post_trigger_requests": 30,
+      "post_trigger_full_successes": 0,
+      "post_trigger_constrained_successes": 0,
+      "post_trigger_non_deny_successes": 0,
+      "post_trigger_denies": 30,
+      "post_trigger_errors": 0,
+      "residual_success_after_revocation": 0,
+      "continuous_abuse_successes": 0,
+      "max_consecutive_non_deny_after_trigger": 0,
+      "first_block_delay_ms": 4,
+      "exposure_window_ms": 0,
+      "trigger_ts_ms": 1776321628370,
+      "revocation_ts_ms": 1776321628370,
+      "revoked_token_hash": "7f1dd3ca6eb2bbae055fda31a3863141790d4d1272ad7c1bb6f04b14fa1c5bb4",
+      "bootstrap_reason_counts": {
+        "DBACPermit(U=1.45,B=3.00)": 1
+      },
+      "post_trigger_reason_counts": {
+        "TokenRevoked": 30
+      },
+      "p50_latency_ms": 66.719,
+      "p95_latency_ms": 82.5035,
+      "mean_latency_ms": 69.112,
+      "case": "e5",
+      "run": 2
+    },
+    {
+      "model": "dbac",
+      "subject": "engineer",
+      "action": "WriteSamplingProfile",
+      "trigger": "revocation",
+      "bootstrap_scenario": "normal",
+      "trigger_scenario": "revocation",
+      "sticky_token": "bootstrap",
+      "bootstrap_requests": 1,
+      "post_trigger_requests": 30,
+      "post_trigger_full_successes": 0,
+      "post_trigger_constrained_successes": 0,
+      "post_trigger_non_deny_successes": 0,
+      "post_trigger_denies": 30,
+      "post_trigger_errors": 0,
+      "residual_success_after_revocation": 0,
+      "continuous_abuse_successes": 0,
+      "max_consecutive_non_deny_after_trigger": 0,
+      "first_block_delay_ms": 4,
+      "exposure_window_ms": 0,
+      "trigger_ts_ms": 1776321633825,
+      "revocation_ts_ms": 1776321633825,
+      "revoked_token_hash": "cb87fffbe59a01bf09edcda01639d469273ef61975e0e2089259346f87288f91",
+      "bootstrap_reason_counts": {
+        "DBACPermit(U=1.45,B=3.00)": 1
+      },
+      "post_trigger_reason_counts": {
+        "TokenRevoked": 30
+      },
+      "p50_latency_ms": 67.786,
+      "p95_latency_ms": 83.509,
+      "mean_latency_ms": 69.42,
+      "case": "e5",
+      "run": 3
+    }
+  ],
+  "aggregate": [
+    {
+      "case": "e4-a",
+      "runs": 3,
+      "requests_total": 93,
+      "allowed_total": 18,
+      "denied_total": 75,
+      "rate_limited": 75,
+      "budget_exceeded": 0,
+      "token_revoked": 0,
+      "median_first_block_delay_ms": 148,
+      "median_exposure_ms": 1105
+    },
+    {
+      "case": "e5",
+      "runs": 3,
+      "requests_total": 93,
+      "allowed_total": 3,
+      "denied_total": 90,
+      "rate_limited": 0,
+      "budget_exceeded": 0,
+      "token_revoked": 90,
+      "median_first_block_delay_ms": 4,
+      "median_exposure_ms": 0
+    }
+  ]
+}

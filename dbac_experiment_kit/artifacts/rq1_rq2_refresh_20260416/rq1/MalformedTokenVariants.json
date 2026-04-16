@@ -1,0 +1,225 @@
+{
+  "rows": [
+    {
+      "variant": "no_dot_0",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 55.057
+    },
+    {
+      "variant": "no_dot_1",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 48.781
+    },
+    {
+      "variant": "no_dot_2",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 48.505
+    },
+    {
+      "variant": "no_dot_3",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 48.876
+    },
+    {
+      "variant": "no_dot_4",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 49.076
+    },
+    {
+      "variant": "no_dot_5",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 49.02
+    },
+    {
+      "variant": "no_dot_6",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 49.136
+    },
+    {
+      "variant": "no_dot_7",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 49.063
+    },
+    {
+      "variant": "no_dot_8",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 49.127
+    },
+    {
+      "variant": "no_dot_9",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 49.094
+    },
+    {
+      "variant": "bad_payload_0",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 52.865
+    },
+    {
+      "variant": "bad_payload_1",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 50.169
+    },
+    {
+      "variant": "bad_payload_2",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 40.46
+    },
+    {
+      "variant": "bad_payload_3",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 33.773
+    },
+    {
+      "variant": "bad_payload_4",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 32.969
+    },
+    {
+      "variant": "bad_payload_5",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 32.655
+    },
+    {
+      "variant": "bad_payload_6",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 32.712
+    },
+    {
+      "variant": "bad_payload_7",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 32.552
+    },
+    {
+      "variant": "bad_payload_8",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 35.062
+    },
+    {
+      "variant": "bad_payload_9",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 33.111
+    },
+    {
+      "variant": "bad_sig_0",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 32.636
+    },
+    {
+      "variant": "bad_sig_1",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 33.114
+    },
+    {
+      "variant": "bad_sig_2",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 32.978
+    },
+    {
+      "variant": "bad_sig_3",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 32.779
+    },
+    {
+      "variant": "bad_sig_4",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 32.67
+    },
+    {
+      "variant": "bad_sig_5",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 33.12
+    },
+    {
+      "variant": "bad_sig_6",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 32.798
+    },
+    {
+      "variant": "bad_sig_7",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 32.645
+    },
+    {
+      "variant": "bad_sig_8",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 33.358
+    },
+    {
+      "variant": "bad_sig_9",
+      "status_code": 403,
+      "decision": "DENY",
+      "reason": "TokenParseError",
+      "latency_ms": 32.794
+    }
+  ],
+  "summary": {
+    "variants": 30,
+    "allowed": 0,
+    "denied": 30,
+    "reason_counts": {
+      "TokenParseError": 30
+    },
+    "p50_latency_ms": 33.566,
+    "p95_latency_ms": 51.652,
+    "mean_latency_ms": 40.032
+  }
+}
