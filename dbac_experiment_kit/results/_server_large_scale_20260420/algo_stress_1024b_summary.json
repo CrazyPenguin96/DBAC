@@ -1,0 +1,141 @@
+{
+  "config": {
+    "duration_sec": 120,
+    "terminals": 8000,
+    "control_workers": 24,
+    "proxies": 32,
+    "global_rps": 5000.0,
+    "bundle_candidates_per_action": 1024,
+    "seed": 7,
+    "report_prefix": "algo_stress_1024b",
+    "out_dir": "./server_out_20260420",
+    "token_ttl_sec": 30,
+    "proxy_reeval_risk_threshold": 0.7,
+    "proxy_reeval_age_sec": 30,
+    "rate_window_sec": 1,
+    "default_export_minutes": 15,
+    "qps_min": 1,
+    "qps_max": 16,
+    "budget_cap_min": 2,
+    "budget_cap_max": 24,
+    "worker_base_service_ms": 0.12,
+    "per_bundle_eval_ms": 0.018,
+    "token_sign_ms": 0.08,
+    "proxy_base_service_ms": 0.15,
+    "proxy_validation_ms": 0.05,
+    "proxy_per_obligation_ms": 0.03,
+    "proxy_reeval_ms": 0.1,
+    "source_mix": [
+      0.2,
+      0.2,
+      0.45,
+      0.15
+    ],
+    "action_mix": [
+      0.8,
+      0.15,
+      0.05
+    ],
+    "csv_details": false
+  },
+  "bundle_summary": {
+    "bundles_total": 3072,
+    "min_cost": 0.1345,
+    "max_cost": 2.79325,
+    "by_action": {
+      "ReadTelemetry": 1024,
+      "ExportWindow": 1024,
+      "WriteSamplingProfile": 1024
+    }
+  },
+  "requests_total": 599661,
+  "wall_clock_sec": 53.0593,
+  "simulated_finish_ts_sec": 120.0234,
+  "throughput_rps_effective": 4996.2,
+  "latency_ms": {
+    "e2e_p50": 4.743,
+    "e2e_p95": 24.732,
+    "e2e_p99": 35.638,
+    "e2e_max": 75.518,
+    "control_service_mean": 1.523,
+    "control_queue_mean": 2.565,
+    "proxy_service_mean": 0.238,
+    "proxy_queue_mean": 3.612
+  },
+  "algorithm1_scalability": {
+    "evaluated_bundles_mean": 73.055,
+    "evaluated_bundles_p95": 1024.0,
+    "evaluated_bundles_p99": 1024.0,
+    "reeval_count_total": 36294
+  },
+  "decisions_control_plane": {
+    "ALLOW": 545608,
+    "DEGRADE": 19268,
+    "DENY": 34785
+  },
+  "decisions_final_data_plane": {
+    "ALLOW": 545109,
+    "DEGRADE": 18662,
+    "DENY": 35890
+  },
+  "final_status": {
+    "allow": 545109,
+    "degraded": 18662,
+    "control_deny": 34785,
+    "reeval_deny": 1101,
+    "budget_exceeded": 4
+  },
+  "action_mix_observed": {
+    "ReadTelemetry": 479381,
+    "WriteSamplingProfile": 30117,
+    "ExportWindow": 90163
+  },
+  "source_mix_observed": {
+    "cloud": 120479,
+    "enterprise": 119022,
+    "edge": 269976,
+    "third_party": 90184
+  },
+  "top_bundles": [
+    [
+      "d1cf8de0106017b0",
+      469979
+    ],
+    [
+      "9c574889beed59fb",
+      31548
+    ],
+    [
+      "dd6d0c9fe6f890fd",
+      10678
+    ],
+    [
+      "1d1c8edaa1ecb1f9",
+      4105
+    ],
+    [
+      "2dc062403e49ea5f",
+      2800
+    ],
+    [
+      "a3b8135d4d3ad80e",
+      2472
+    ],
+    [
+      "2a9fa5f41848e348",
+      2222
+    ],
+    [
+      "42578b8d58bf9899",
+      2198
+    ],
+    [
+      "e54d18d844d0454a",
+      2138
+    ],
+    [
+      "53f9c33652280c44",
+      2006
+    ]
+  ]
+}

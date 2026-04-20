@@ -1,0 +1,140 @@
+[
+  {
+    "model": "dbac",
+    "scenario": "normal",
+    "action": "ExportWindow",
+    "subject": "engineer",
+    "requests": 1000,
+    "concurrency": 50,
+    "wall_time_ms": 17033.73,
+    "throughput_rps": 58.707,
+    "success_count": 1000,
+    "error_count": 0,
+    "decision_counts": {
+      "ALLOW": 1000
+    },
+    "reason_counts": {
+      "DBACPermit(U=3.40,B=5.00)": 1000
+    },
+    "p50_latency_ms": 759.9564164993353,
+    "p95_latency_ms": 856.823494064156,
+    "p99_latency_ms": 932.5244170275981,
+    "mean_latency_ms": 707.0,
+    "max_latency_ms": 964.4834159989841
+  },
+  {
+    "model": "dbac",
+    "scenario": "normal",
+    "action": "ExportWindow",
+    "subject": "engineer",
+    "requests": 3000,
+    "concurrency": 100,
+    "wall_time_ms": 50540.358,
+    "throughput_rps": 59.359,
+    "success_count": 3000,
+    "error_count": 0,
+    "decision_counts": {
+      "ALLOW": 3000
+    },
+    "reason_counts": {
+      "DBACPermit(U=3.40,B=5.00)": 3000
+    },
+    "p50_latency_ms": 1196.5328125224914,
+    "p95_latency_ms": 1667.4402354634367,
+    "p99_latency_ms": 1702.358314990414,
+    "mean_latency_ms": 1171.438,
+    "max_latency_ms": 1799.3625829694793
+  },
+  {
+    "model": "dbac",
+    "scenario": "normal",
+    "action": "ExportWindow",
+    "subject": "engineer",
+    "requests": 5000,
+    "concurrency": 150,
+    "wall_time_ms": 109186.795,
+    "throughput_rps": 45.793,
+    "success_count": 5000,
+    "error_count": 0,
+    "decision_counts": {
+      "ALLOW": 5000
+    },
+    "reason_counts": {
+      "DBACPermit(U=3.40,B=5.00)": 5000
+    },
+    "p50_latency_ms": 1971.3774579868186,
+    "p95_latency_ms": 4060.7551443856214,
+    "p99_latency_ms": 4489.682872325066,
+    "mean_latency_ms": 2075.028,
+    "max_latency_ms": 4975.632957997732
+  },
+  {
+    "model": "ucon",
+    "scenario": "normal",
+    "action": "ExportWindow",
+    "subject": "engineer",
+    "requests": 1000,
+    "concurrency": 50,
+    "wall_time_ms": 26389.504,
+    "throughput_rps": 37.894,
+    "success_count": 1000,
+    "error_count": 0,
+    "decision_counts": {
+      "ALLOW": 1000
+    },
+    "reason_counts": {
+      "UCONExportPermit": 1000
+    },
+    "p50_latency_ms": 1170.7402705214918,
+    "p95_latency_ms": 1394.03953962028,
+    "p99_latency_ms": 1498.3958913065726,
+    "mean_latency_ms": 1115.133,
+    "max_latency_ms": 1528.2119170296937
+  },
+  {
+    "model": "ucon",
+    "scenario": "normal",
+    "action": "ExportWindow",
+    "subject": "engineer",
+    "requests": 3000,
+    "concurrency": 100,
+    "wall_time_ms": 79148.428,
+    "throughput_rps": 37.903,
+    "success_count": 3000,
+    "error_count": 0,
+    "decision_counts": {
+      "ALLOW": 3000
+    },
+    "reason_counts": {
+      "UCONExportPermit": 3000
+    },
+    "p50_latency_ms": 1874.7039580193814,
+    "p95_latency_ms": 2657.85505414824,
+    "p99_latency_ms": 2979.3675892439205,
+    "mean_latency_ms": 1842.895,
+    "max_latency_ms": 3082.1262079989538
+  },
+  {
+    "model": "ucon",
+    "scenario": "normal",
+    "action": "ExportWindow",
+    "subject": "engineer",
+    "requests": 5000,
+    "concurrency": 150,
+    "wall_time_ms": 80751.482,
+    "throughput_rps": 61.918,
+    "success_count": 5000,
+    "error_count": 0,
+    "decision_counts": {
+      "ALLOW": 5000
+    },
+    "reason_counts": {
+      "UCONExportPermit": 5000
+    },
+    "p50_latency_ms": 1533.354125014739,
+    "p95_latency_ms": 2534.4016475835815,
+    "p99_latency_ms": 2968.111560004182,
+    "mean_latency_ms": 1537.76,
+    "max_latency_ms": 3098.5822919756174
+  }
+]

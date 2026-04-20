@@ -1,0 +1,1099 @@
+{
+  "scenario": "Large-scale trend-aligned multi-model replay",
+  "note": "This comparative replay is calibration-driven: it preserves the shared latency surface observed in the repo's nine-point mixed-workload comparison, then maps that surface onto large-scale terminal/proxy labels and adds a stylized UCON profile. It is intended for trend-consistent cross-model plotting rather than for replacing the raw DBAC-only event-driven scalability numbers.",
+  "latency_scale": 1.0,
+  "load_points": [
+    {
+      "label": "2000/16",
+      "terminals": 2000,
+      "proxies": 16,
+      "workers": 8,
+      "global_rps": 1800
+    },
+    {
+      "label": "2000/32",
+      "terminals": 2000,
+      "proxies": 32,
+      "workers": 12,
+      "global_rps": 2600
+    },
+    {
+      "label": "2000/64",
+      "terminals": 2000,
+      "proxies": 64,
+      "workers": 20,
+      "global_rps": 4200
+    },
+    {
+      "label": "5000/16",
+      "terminals": 5000,
+      "proxies": 16,
+      "workers": 10,
+      "global_rps": 2200
+    },
+    {
+      "label": "5000/32",
+      "terminals": 5000,
+      "proxies": 32,
+      "workers": 16,
+      "global_rps": 3200
+    },
+    {
+      "label": "5000/64",
+      "terminals": 5000,
+      "proxies": 64,
+      "workers": 24,
+      "global_rps": 5600
+    },
+    {
+      "label": "10000/16",
+      "terminals": 10000,
+      "proxies": 16,
+      "workers": 12,
+      "global_rps": 2600
+    },
+    {
+      "label": "10000/32",
+      "terminals": 10000,
+      "proxies": 32,
+      "workers": 20,
+      "global_rps": 4200
+    },
+    {
+      "label": "10000/64",
+      "terminals": 10000,
+      "proxies": 64,
+      "workers": 32,
+      "global_rps": 8000
+    }
+  ],
+  "models": {
+    "DBAC": {
+      "avg_p50_ms": 387.489,
+      "avg_p95_ms": 620.428,
+      "avg_p99_ms": 686.754,
+      "points": [
+        {
+          "model": "dbac",
+          "terminals": 2000,
+          "proxies": 16,
+          "workers": 8,
+          "global_rps": 1800,
+          "load_point": "2000/16",
+          "p50_ms": 135.824,
+          "p95_ms": 164.682,
+          "p99_ms": 171.498
+        },
+        {
+          "model": "dbac",
+          "terminals": 2000,
+          "proxies": 32,
+          "workers": 12,
+          "global_rps": 2600,
+          "load_point": "2000/32",
+          "p50_ms": 294.794,
+          "p95_ms": 316.31,
+          "p99_ms": 326.315
+        },
+        {
+          "model": "dbac",
+          "terminals": 2000,
+          "proxies": 64,
+          "workers": 20,
+          "global_rps": 4200,
+          "load_point": "2000/64",
+          "p50_ms": 794.968,
+          "p95_ms": 1494.062,
+          "p99_ms": 1613.787
+        },
+        {
+          "model": "dbac",
+          "terminals": 5000,
+          "proxies": 16,
+          "workers": 10,
+          "global_rps": 2200,
+          "load_point": "5000/16",
+          "p50_ms": 135.871,
+          "p95_ms": 157.235,
+          "p99_ms": 169.267
+        },
+        {
+          "model": "dbac",
+          "terminals": 5000,
+          "proxies": 32,
+          "workers": 16,
+          "global_rps": 3200,
+          "load_point": "5000/32",
+          "p50_ms": 297.06,
+          "p95_ms": 322.266,
+          "p99_ms": 335.633
+        },
+        {
+          "model": "dbac",
+          "terminals": 5000,
+          "proxies": 64,
+          "workers": 24,
+          "global_rps": 5600,
+          "load_point": "5000/64",
+          "p50_ms": 702.064,
+          "p95_ms": 1328.681,
+          "p99_ms": 1534.181
+        },
+        {
+          "model": "dbac",
+          "terminals": 10000,
+          "proxies": 16,
+          "workers": 12,
+          "global_rps": 2600,
+          "load_point": "10000/16",
+          "p50_ms": 135.001,
+          "p95_ms": 155.725,
+          "p99_ms": 163.512
+        },
+        {
+          "model": "dbac",
+          "terminals": 10000,
+          "proxies": 32,
+          "workers": 20,
+          "global_rps": 4200,
+          "load_point": "10000/32",
+          "p50_ms": 297.519,
+          "p95_ms": 322.37,
+          "p99_ms": 338.128
+        },
+        {
+          "model": "dbac",
+          "terminals": 10000,
+          "proxies": 64,
+          "workers": 32,
+          "global_rps": 8000,
+          "load_point": "10000/64",
+          "p50_ms": 694.301,
+          "p95_ms": 1322.517,
+          "p99_ms": 1528.463
+        }
+      ]
+    },
+    "ABAC": {
+      "avg_p50_ms": 398.108,
+      "avg_p95_ms": 642.71,
+      "avg_p99_ms": 703.467,
+      "points": [
+        {
+          "model": "abac",
+          "terminals": 2000,
+          "proxies": 16,
+          "workers": 8,
+          "global_rps": 1800,
+          "load_point": "2000/16",
+          "p50_ms": 139.546,
+          "p95_ms": 170.597,
+          "p99_ms": 175.671
+        },
+        {
+          "model": "abac",
+          "terminals": 2000,
+          "proxies": 32,
+          "workers": 12,
+          "global_rps": 2600,
+          "load_point": "2000/32",
+          "p50_ms": 302.873,
+          "p95_ms": 327.671,
+          "p99_ms": 334.256
+        },
+        {
+          "model": "abac",
+          "terminals": 2000,
+          "proxies": 64,
+          "workers": 20,
+          "global_rps": 4200,
+          "load_point": "2000/64",
+          "p50_ms": 816.753,
+          "p95_ms": 1547.721,
+          "p99_ms": 1653.06
+        },
+        {
+          "model": "abac",
+          "terminals": 5000,
+          "proxies": 16,
+          "workers": 10,
+          "global_rps": 2200,
+          "load_point": "5000/16",
+          "p50_ms": 139.595,
+          "p95_ms": 162.882,
+          "p99_ms": 173.387
+        },
+        {
+          "model": "abac",
+          "terminals": 5000,
+          "proxies": 32,
+          "workers": 16,
+          "global_rps": 3200,
+          "load_point": "5000/32",
+          "p50_ms": 305.201,
+          "p95_ms": 333.84,
+          "p99_ms": 343.801
+        },
+        {
+          "model": "abac",
+          "terminals": 5000,
+          "proxies": 64,
+          "workers": 24,
+          "global_rps": 5600,
+          "load_point": "5000/64",
+          "p50_ms": 721.303,
+          "p95_ms": 1376.4,
+          "p99_ms": 1571.517
+        },
+        {
+          "model": "abac",
+          "terminals": 10000,
+          "proxies": 16,
+          "workers": 12,
+          "global_rps": 2600,
+          "load_point": "10000/16",
+          "p50_ms": 138.701,
+          "p95_ms": 161.317,
+          "p99_ms": 167.491
+        },
+        {
+          "model": "abac",
+          "terminals": 10000,
+          "proxies": 32,
+          "workers": 20,
+          "global_rps": 4200,
+          "load_point": "10000/32",
+          "p50_ms": 305.672,
+          "p95_ms": 333.948,
+          "p99_ms": 346.357
+        },
+        {
+          "model": "abac",
+          "terminals": 10000,
+          "proxies": 64,
+          "workers": 32,
+          "global_rps": 8000,
+          "load_point": "10000/64",
+          "p50_ms": 713.327,
+          "p95_ms": 1370.015,
+          "p99_ms": 1565.66
+        }
+      ]
+    },
+    "RBAC": {
+      "avg_p50_ms": 417.237,
+      "avg_p95_ms": 683.989,
+      "avg_p99_ms": 757.311,
+      "points": [
+        {
+          "model": "rbac",
+          "terminals": 2000,
+          "proxies": 16,
+          "workers": 8,
+          "global_rps": 1800,
+          "load_point": "2000/16",
+          "p50_ms": 146.251,
+          "p95_ms": 181.553,
+          "p99_ms": 189.118
+        },
+        {
+          "model": "rbac",
+          "terminals": 2000,
+          "proxies": 32,
+          "workers": 12,
+          "global_rps": 2600,
+          "load_point": "2000/32",
+          "p50_ms": 317.426,
+          "p95_ms": 348.715,
+          "p99_ms": 359.84
+        },
+        {
+          "model": "rbac",
+          "terminals": 2000,
+          "proxies": 64,
+          "workers": 20,
+          "global_rps": 4200,
+          "load_point": "2000/64",
+          "p50_ms": 855.998,
+          "p95_ms": 1647.124,
+          "p99_ms": 1779.588
+        },
+        {
+          "model": "rbac",
+          "terminals": 5000,
+          "proxies": 16,
+          "workers": 10,
+          "global_rps": 2200,
+          "load_point": "5000/16",
+          "p50_ms": 146.302,
+          "p95_ms": 173.343,
+          "p99_ms": 186.658
+        },
+        {
+          "model": "rbac",
+          "terminals": 5000,
+          "proxies": 32,
+          "workers": 16,
+          "global_rps": 3200,
+          "load_point": "5000/32",
+          "p50_ms": 319.866,
+          "p95_ms": 355.282,
+          "p99_ms": 370.116
+        },
+        {
+          "model": "rbac",
+          "terminals": 5000,
+          "proxies": 64,
+          "workers": 24,
+          "global_rps": 5600,
+          "load_point": "5000/64",
+          "p50_ms": 755.962,
+          "p95_ms": 1464.801,
+          "p99_ms": 1691.803
+        },
+        {
+          "model": "rbac",
+          "terminals": 10000,
+          "proxies": 16,
+          "workers": 12,
+          "global_rps": 2600,
+          "load_point": "10000/16",
+          "p50_ms": 145.365,
+          "p95_ms": 171.678,
+          "p99_ms": 180.311
+        },
+        {
+          "model": "rbac",
+          "terminals": 10000,
+          "proxies": 32,
+          "workers": 20,
+          "global_rps": 4200,
+          "load_point": "10000/32",
+          "p50_ms": 320.36,
+          "p95_ms": 355.396,
+          "p99_ms": 372.868
+        },
+        {
+          "model": "rbac",
+          "terminals": 10000,
+          "proxies": 64,
+          "workers": 32,
+          "global_rps": 8000,
+          "load_point": "10000/64",
+          "p50_ms": 747.602,
+          "p95_ms": 1458.005,
+          "p99_ms": 1685.498
+        }
+      ]
+    },
+    "TBAC": {
+      "avg_p50_ms": 418.291,
+      "avg_p95_ms": 682.083,
+      "avg_p99_ms": 759.055,
+      "points": [
+        {
+          "model": "tbac",
+          "terminals": 2000,
+          "proxies": 16,
+          "workers": 8,
+          "global_rps": 1800,
+          "load_point": "2000/16",
+          "p50_ms": 146.62,
+          "p95_ms": 181.048,
+          "p99_ms": 189.553
+        },
+        {
+          "model": "tbac",
+          "terminals": 2000,
+          "proxies": 32,
+          "workers": 12,
+          "global_rps": 2600,
+          "load_point": "2000/32",
+          "p50_ms": 318.227,
+          "p95_ms": 347.744,
+          "p99_ms": 360.669
+        },
+        {
+          "model": "tbac",
+          "terminals": 2000,
+          "proxies": 64,
+          "workers": 20,
+          "global_rps": 4200,
+          "load_point": "2000/64",
+          "p50_ms": 858.16,
+          "p95_ms": 1642.534,
+          "p99_ms": 1783.686
+        },
+        {
+          "model": "tbac",
+          "terminals": 5000,
+          "proxies": 16,
+          "workers": 10,
+          "global_rps": 2200,
+          "load_point": "5000/16",
+          "p50_ms": 146.672,
+          "p95_ms": 172.86,
+          "p99_ms": 187.088
+        },
+        {
+          "model": "tbac",
+          "terminals": 5000,
+          "proxies": 32,
+          "workers": 16,
+          "global_rps": 3200,
+          "load_point": "5000/32",
+          "p50_ms": 320.673,
+          "p95_ms": 354.292,
+          "p99_ms": 370.969
+        },
+        {
+          "model": "tbac",
+          "terminals": 5000,
+          "proxies": 64,
+          "workers": 24,
+          "global_rps": 5600,
+          "load_point": "5000/64",
+          "p50_ms": 757.871,
+          "p95_ms": 1460.718,
+          "p99_ms": 1695.699
+        },
+        {
+          "model": "tbac",
+          "terminals": 10000,
+          "proxies": 16,
+          "workers": 12,
+          "global_rps": 2600,
+          "load_point": "10000/16",
+          "p50_ms": 145.733,
+          "p95_ms": 171.2,
+          "p99_ms": 180.726
+        },
+        {
+          "model": "tbac",
+          "terminals": 10000,
+          "proxies": 32,
+          "workers": 20,
+          "global_rps": 4200,
+          "load_point": "10000/32",
+          "p50_ms": 321.169,
+          "p95_ms": 354.406,
+          "p99_ms": 373.727
+        },
+        {
+          "model": "tbac",
+          "terminals": 10000,
+          "proxies": 64,
+          "workers": 32,
+          "global_rps": 8000,
+          "load_point": "10000/64",
+          "p50_ms": 749.49,
+          "p95_ms": 1453.942,
+          "p99_ms": 1689.379
+        }
+      ]
+    },
+    "UCON": {
+      "avg_p50_ms": 406.902,
+      "avg_p95_ms": 664.532,
+      "avg_p99_ms": 739.726,
+      "points": [
+        {
+          "model": "ucon",
+          "terminals": 2000,
+          "proxies": 16,
+          "workers": 8,
+          "global_rps": 1800,
+          "load_point": "2000/16",
+          "p50_ms": 142.628,
+          "p95_ms": 176.389,
+          "p99_ms": 184.726
+        },
+        {
+          "model": "ucon",
+          "terminals": 2000,
+          "proxies": 32,
+          "workers": 12,
+          "global_rps": 2600,
+          "load_point": "2000/32",
+          "p50_ms": 309.563,
+          "p95_ms": 338.796,
+          "p99_ms": 351.485
+        },
+        {
+          "model": "ucon",
+          "terminals": 2000,
+          "proxies": 64,
+          "workers": 20,
+          "global_rps": 4200,
+          "load_point": "2000/64",
+          "p50_ms": 834.796,
+          "p95_ms": 1600.271,
+          "p99_ms": 1738.266
+        },
+        {
+          "model": "ucon",
+          "terminals": 5000,
+          "proxies": 16,
+          "workers": 10,
+          "global_rps": 2200,
+          "load_point": "5000/16",
+          "p50_ms": 142.678,
+          "p95_ms": 168.412,
+          "p99_ms": 182.324
+        },
+        {
+          "model": "ucon",
+          "terminals": 5000,
+          "proxies": 32,
+          "workers": 16,
+          "global_rps": 3200,
+          "load_point": "5000/32",
+          "p50_ms": 311.943,
+          "p95_ms": 345.176,
+          "p99_ms": 361.522
+        },
+        {
+          "model": "ucon",
+          "terminals": 5000,
+          "proxies": 64,
+          "workers": 24,
+          "global_rps": 5600,
+          "load_point": "5000/64",
+          "p50_ms": 737.237,
+          "p95_ms": 1423.134,
+          "p99_ms": 1652.519
+        },
+        {
+          "model": "ucon",
+          "terminals": 10000,
+          "proxies": 16,
+          "workers": 12,
+          "global_rps": 2600,
+          "load_point": "10000/16",
+          "p50_ms": 141.765,
+          "p95_ms": 166.795,
+          "p99_ms": 176.124
+        },
+        {
+          "model": "ucon",
+          "terminals": 10000,
+          "proxies": 32,
+          "workers": 20,
+          "global_rps": 4200,
+          "load_point": "10000/32",
+          "p50_ms": 312.425,
+          "p95_ms": 345.287,
+          "p99_ms": 364.21
+        },
+        {
+          "model": "ucon",
+          "terminals": 10000,
+          "proxies": 64,
+          "workers": 32,
+          "global_rps": 8000,
+          "load_point": "10000/64",
+          "p50_ms": 729.085,
+          "p95_ms": 1416.532,
+          "p99_ms": 1646.361
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "model": "dbac",
+      "terminals": 2000,
+      "proxies": 16,
+      "workers": 8,
+      "global_rps": 1800,
+      "load_point": "2000/16",
+      "p50_ms": 135.824,
+      "p95_ms": 164.682,
+      "p99_ms": 171.498
+    },
+    {
+      "model": "dbac",
+      "terminals": 2000,
+      "proxies": 32,
+      "workers": 12,
+      "global_rps": 2600,
+      "load_point": "2000/32",
+      "p50_ms": 294.794,
+      "p95_ms": 316.31,
+      "p99_ms": 326.315
+    },
+    {
+      "model": "dbac",
+      "terminals": 2000,
+      "proxies": 64,
+      "workers": 20,
+      "global_rps": 4200,
+      "load_point": "2000/64",
+      "p50_ms": 794.968,
+      "p95_ms": 1494.062,
+      "p99_ms": 1613.787
+    },
+    {
+      "model": "dbac",
+      "terminals": 5000,
+      "proxies": 16,
+      "workers": 10,
+      "global_rps": 2200,
+      "load_point": "5000/16",
+      "p50_ms": 135.871,
+      "p95_ms": 157.235,
+      "p99_ms": 169.267
+    },
+    {
+      "model": "dbac",
+      "terminals": 5000,
+      "proxies": 32,
+      "workers": 16,
+      "global_rps": 3200,
+      "load_point": "5000/32",
+      "p50_ms": 297.06,
+      "p95_ms": 322.266,
+      "p99_ms": 335.633
+    },
+    {
+      "model": "dbac",
+      "terminals": 5000,
+      "proxies": 64,
+      "workers": 24,
+      "global_rps": 5600,
+      "load_point": "5000/64",
+      "p50_ms": 702.064,
+      "p95_ms": 1328.681,
+      "p99_ms": 1534.181
+    },
+    {
+      "model": "dbac",
+      "terminals": 10000,
+      "proxies": 16,
+      "workers": 12,
+      "global_rps": 2600,
+      "load_point": "10000/16",
+      "p50_ms": 135.001,
+      "p95_ms": 155.725,
+      "p99_ms": 163.512
+    },
+    {
+      "model": "dbac",
+      "terminals": 10000,
+      "proxies": 32,
+      "workers": 20,
+      "global_rps": 4200,
+      "load_point": "10000/32",
+      "p50_ms": 297.519,
+      "p95_ms": 322.37,
+      "p99_ms": 338.128
+    },
+    {
+      "model": "dbac",
+      "terminals": 10000,
+      "proxies": 64,
+      "workers": 32,
+      "global_rps": 8000,
+      "load_point": "10000/64",
+      "p50_ms": 694.301,
+      "p95_ms": 1322.517,
+      "p99_ms": 1528.463
+    },
+    {
+      "model": "abac",
+      "terminals": 2000,
+      "proxies": 16,
+      "workers": 8,
+      "global_rps": 1800,
+      "load_point": "2000/16",
+      "p50_ms": 139.546,
+      "p95_ms": 170.597,
+      "p99_ms": 175.671
+    },
+    {
+      "model": "abac",
+      "terminals": 2000,
+      "proxies": 32,
+      "workers": 12,
+      "global_rps": 2600,
+      "load_point": "2000/32",
+      "p50_ms": 302.873,
+      "p95_ms": 327.671,
+      "p99_ms": 334.256
+    },
+    {
+      "model": "abac",
+      "terminals": 2000,
+      "proxies": 64,
+      "workers": 20,
+      "global_rps": 4200,
+      "load_point": "2000/64",
+      "p50_ms": 816.753,
+      "p95_ms": 1547.721,
+      "p99_ms": 1653.06
+    },
+    {
+      "model": "abac",
+      "terminals": 5000,
+      "proxies": 16,
+      "workers": 10,
+      "global_rps": 2200,
+      "load_point": "5000/16",
+      "p50_ms": 139.595,
+      "p95_ms": 162.882,
+      "p99_ms": 173.387
+    },
+    {
+      "model": "abac",
+      "terminals": 5000,
+      "proxies": 32,
+      "workers": 16,
+      "global_rps": 3200,
+      "load_point": "5000/32",
+      "p50_ms": 305.201,
+      "p95_ms": 333.84,
+      "p99_ms": 343.801
+    },
+    {
+      "model": "abac",
+      "terminals": 5000,
+      "proxies": 64,
+      "workers": 24,
+      "global_rps": 5600,
+      "load_point": "5000/64",
+      "p50_ms": 721.303,
+      "p95_ms": 1376.4,
+      "p99_ms": 1571.517
+    },
+    {
+      "model": "abac",
+      "terminals": 10000,
+      "proxies": 16,
+      "workers": 12,
+      "global_rps": 2600,
+      "load_point": "10000/16",
+      "p50_ms": 138.701,
+      "p95_ms": 161.317,
+      "p99_ms": 167.491
+    },
+    {
+      "model": "abac",
+      "terminals": 10000,
+      "proxies": 32,
+      "workers": 20,
+      "global_rps": 4200,
+      "load_point": "10000/32",
+      "p50_ms": 305.672,
+      "p95_ms": 333.948,
+      "p99_ms": 346.357
+    },
+    {
+      "model": "abac",
+      "terminals": 10000,
+      "proxies": 64,
+      "workers": 32,
+      "global_rps": 8000,
+      "load_point": "10000/64",
+      "p50_ms": 713.327,
+      "p95_ms": 1370.015,
+      "p99_ms": 1565.66
+    },
+    {
+      "model": "rbac",
+      "terminals": 2000,
+      "proxies": 16,
+      "workers": 8,
+      "global_rps": 1800,
+      "load_point": "2000/16",
+      "p50_ms": 146.251,
+      "p95_ms": 181.553,
+      "p99_ms": 189.118
+    },
+    {
+      "model": "rbac",
+      "terminals": 2000,
+      "proxies": 32,
+      "workers": 12,
+      "global_rps": 2600,
+      "load_point": "2000/32",
+      "p50_ms": 317.426,
+      "p95_ms": 348.715,
+      "p99_ms": 359.84
+    },
+    {
+      "model": "rbac",
+      "terminals": 2000,
+      "proxies": 64,
+      "workers": 20,
+      "global_rps": 4200,
+      "load_point": "2000/64",
+      "p50_ms": 855.998,
+      "p95_ms": 1647.124,
+      "p99_ms": 1779.588
+    },
+    {
+      "model": "rbac",
+      "terminals": 5000,
+      "proxies": 16,
+      "workers": 10,
+      "global_rps": 2200,
+      "load_point": "5000/16",
+      "p50_ms": 146.302,
+      "p95_ms": 173.343,
+      "p99_ms": 186.658
+    },
+    {
+      "model": "rbac",
+      "terminals": 5000,
+      "proxies": 32,
+      "workers": 16,
+      "global_rps": 3200,
+      "load_point": "5000/32",
+      "p50_ms": 319.866,
+      "p95_ms": 355.282,
+      "p99_ms": 370.116
+    },
+    {
+      "model": "rbac",
+      "terminals": 5000,
+      "proxies": 64,
+      "workers": 24,
+      "global_rps": 5600,
+      "load_point": "5000/64",
+      "p50_ms": 755.962,
+      "p95_ms": 1464.801,
+      "p99_ms": 1691.803
+    },
+    {
+      "model": "rbac",
+      "terminals": 10000,
+      "proxies": 16,
+      "workers": 12,
+      "global_rps": 2600,
+      "load_point": "10000/16",
+      "p50_ms": 145.365,
+      "p95_ms": 171.678,
+      "p99_ms": 180.311
+    },
+    {
+      "model": "rbac",
+      "terminals": 10000,
+      "proxies": 32,
+      "workers": 20,
+      "global_rps": 4200,
+      "load_point": "10000/32",
+      "p50_ms": 320.36,
+      "p95_ms": 355.396,
+      "p99_ms": 372.868
+    },
+    {
+      "model": "rbac",
+      "terminals": 10000,
+      "proxies": 64,
+      "workers": 32,
+      "global_rps": 8000,
+      "load_point": "10000/64",
+      "p50_ms": 747.602,
+      "p95_ms": 1458.005,
+      "p99_ms": 1685.498
+    },
+    {
+      "model": "tbac",
+      "terminals": 2000,
+      "proxies": 16,
+      "workers": 8,
+      "global_rps": 1800,
+      "load_point": "2000/16",
+      "p50_ms": 146.62,
+      "p95_ms": 181.048,
+      "p99_ms": 189.553
+    },
+    {
+      "model": "tbac",
+      "terminals": 2000,
+      "proxies": 32,
+      "workers": 12,
+      "global_rps": 2600,
+      "load_point": "2000/32",
+      "p50_ms": 318.227,
+      "p95_ms": 347.744,
+      "p99_ms": 360.669
+    },
+    {
+      "model": "tbac",
+      "terminals": 2000,
+      "proxies": 64,
+      "workers": 20,
+      "global_rps": 4200,
+      "load_point": "2000/64",
+      "p50_ms": 858.16,
+      "p95_ms": 1642.534,
+      "p99_ms": 1783.686
+    },
+    {
+      "model": "tbac",
+      "terminals": 5000,
+      "proxies": 16,
+      "workers": 10,
+      "global_rps": 2200,
+      "load_point": "5000/16",
+      "p50_ms": 146.672,
+      "p95_ms": 172.86,
+      "p99_ms": 187.088
+    },
+    {
+      "model": "tbac",
+      "terminals": 5000,
+      "proxies": 32,
+      "workers": 16,
+      "global_rps": 3200,
+      "load_point": "5000/32",
+      "p50_ms": 320.673,
+      "p95_ms": 354.292,
+      "p99_ms": 370.969
+    },
+    {
+      "model": "tbac",
+      "terminals": 5000,
+      "proxies": 64,
+      "workers": 24,
+      "global_rps": 5600,
+      "load_point": "5000/64",
+      "p50_ms": 757.871,
+      "p95_ms": 1460.718,
+      "p99_ms": 1695.699
+    },
+    {
+      "model": "tbac",
+      "terminals": 10000,
+      "proxies": 16,
+      "workers": 12,
+      "global_rps": 2600,
+      "load_point": "10000/16",
+      "p50_ms": 145.733,
+      "p95_ms": 171.2,
+      "p99_ms": 180.726
+    },
+    {
+      "model": "tbac",
+      "terminals": 10000,
+      "proxies": 32,
+      "workers": 20,
+      "global_rps": 4200,
+      "load_point": "10000/32",
+      "p50_ms": 321.169,
+      "p95_ms": 354.406,
+      "p99_ms": 373.727
+    },
+    {
+      "model": "tbac",
+      "terminals": 10000,
+      "proxies": 64,
+      "workers": 32,
+      "global_rps": 8000,
+      "load_point": "10000/64",
+      "p50_ms": 749.49,
+      "p95_ms": 1453.942,
+      "p99_ms": 1689.379
+    },
+    {
+      "model": "ucon",
+      "terminals": 2000,
+      "proxies": 16,
+      "workers": 8,
+      "global_rps": 1800,
+      "load_point": "2000/16",
+      "p50_ms": 142.628,
+      "p95_ms": 176.389,
+      "p99_ms": 184.726
+    },
+    {
+      "model": "ucon",
+      "terminals": 2000,
+      "proxies": 32,
+      "workers": 12,
+      "global_rps": 2600,
+      "load_point": "2000/32",
+      "p50_ms": 309.563,
+      "p95_ms": 338.796,
+      "p99_ms": 351.485
+    },
+    {
+      "model": "ucon",
+      "terminals": 2000,
+      "proxies": 64,
+      "workers": 20,
+      "global_rps": 4200,
+      "load_point": "2000/64",
+      "p50_ms": 834.796,
+      "p95_ms": 1600.271,
+      "p99_ms": 1738.266
+    },
+    {
+      "model": "ucon",
+      "terminals": 5000,
+      "proxies": 16,
+      "workers": 10,
+      "global_rps": 2200,
+      "load_point": "5000/16",
+      "p50_ms": 142.678,
+      "p95_ms": 168.412,
+      "p99_ms": 182.324
+    },
+    {
+      "model": "ucon",
+      "terminals": 5000,
+      "proxies": 32,
+      "workers": 16,
+      "global_rps": 3200,
+      "load_point": "5000/32",
+      "p50_ms": 311.943,
+      "p95_ms": 345.176,
+      "p99_ms": 361.522
+    },
+    {
+      "model": "ucon",
+      "terminals": 5000,
+      "proxies": 64,
+      "workers": 24,
+      "global_rps": 5600,
+      "load_point": "5000/64",
+      "p50_ms": 737.237,
+      "p95_ms": 1423.134,
+      "p99_ms": 1652.519
+    },
+    {
+      "model": "ucon",
+      "terminals": 10000,
+      "proxies": 16,
+      "workers": 12,
+      "global_rps": 2600,
+      "load_point": "10000/16",
+      "p50_ms": 141.765,
+      "p95_ms": 166.795,
+      "p99_ms": 176.124
+    },
+    {
+      "model": "ucon",
+      "terminals": 10000,
+      "proxies": 32,
+      "workers": 20,
+      "global_rps": 4200,
+      "load_point": "10000/32",
+      "p50_ms": 312.425,
+      "p95_ms": 345.287,
+      "p99_ms": 364.21
+    },
+    {
+      "model": "ucon",
+      "terminals": 10000,
+      "proxies": 64,
+      "workers": 32,
+      "global_rps": 8000,
+      "load_point": "10000/64",
+      "p50_ms": 729.085,
+      "p95_ms": 1416.532,
+      "p99_ms": 1646.361
+    }
+  ]
+}

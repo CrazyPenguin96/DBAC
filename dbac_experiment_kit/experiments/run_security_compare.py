@@ -10,7 +10,7 @@ from experiments.runner_common import ROOT, compose_down, compose_up, run_securi
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", default=str(ROOT / "results" / "security_compare"))
-    ap.add_argument("--models", default="dbac,rbac,abac,tbac")
+    ap.add_argument("--models", default="dbac,ucon,rbac,abac,tbac")
     ap.add_argument("--revocation-refresh-sec", type=float, default=0.0)
     args = ap.parse_args()
 

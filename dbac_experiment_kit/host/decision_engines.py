@@ -89,6 +89,41 @@ def decide_abac(req: AccessRequest, budget_remaining: float) -> Decision:
     return finalize_decision(req, "DENY", "ABACUnknownAction", "abac", "unknown", [], [], extra={"budget_remaining": budget_remaining})
 
 
+def decide_ucon(req: AccessRequest, budget_remaining: float) -> Decision:
+    conf = POLICIES["ucon"]
+    role = _role(req)
+    risk = req.x.risk_score
+    trusted = req.u.device_trust == "high"
+    mutable_attrs = list(conf.get("mutable_attributes", {}).get(req.a, []))
+    obligations = list(conf.get("ongoing_controls", {}).get(req.a, []))
+    extra = {
+        "budget_remaining": budget_remaining,
+        "ucon_mode": "ongoing_authorization",
+        "mutable_attributes": mutable_attrs,
+    }
+    if req.x.revoked:
+        return finalize_decision(req, "DENY", "UCONRevokedDeny", "ucon", "revoked", [], [], extra=extra)
+    if req.a == "ReadTelemetry":
+        return finalize_decision(req, "ALLOW", "UCONReadPermit", "ucon", "telemetry_ongoing", obligations, [req.a], extra=extra)
+    if req.a == "ExportWindow":
+        if req.x.anomaly and conf.get("deny_export_on_anomaly", True):
+            return finalize_decision(req, "DENY", "UCONExportAnomalyDeny", "ucon", "export_anomaly", [], [], extra=extra)
+        if budget_remaining < float(conf.get("export_budget_min", 2.0)):
+            return finalize_decision(req, "DENY", "UCONBudgetExhausted", "ucon", "export_budget", [], [], extra=extra)
+        if role in {"engineer", "admin"} and risk < float(conf["export_risk_lt"]) and req.x.shift in conf["shift_hours"]:
+            return finalize_decision(req, "ALLOW", "UCONExportPermit", "ucon", "export_ongoing", obligations, [req.a], extra=extra)
+        return finalize_decision(req, "DENY", "UCONExportDeny", "ucon", "export_deny", [], [], extra=extra)
+    if req.a == "WriteSamplingProfile":
+        if req.x.anomaly and conf.get("deny_write_on_anomaly", True):
+            return finalize_decision(req, "DENY", "UCONWriteAnomalyDeny", "ucon", "write_anomaly", [], [], extra=extra)
+        if budget_remaining < float(conf.get("write_budget_min", 3.0)):
+            return finalize_decision(req, "DENY", "UCONBudgetExhausted", "ucon", "write_budget", [], [], extra=extra)
+        if role in {"engineer", "admin"} and risk < float(conf["write_risk_lt"]) and trusted:
+            return finalize_decision(req, "ALLOW", "UCONWritePermit", "ucon", "write_ongoing", obligations, [req.a], extra=extra)
+        return finalize_decision(req, "DENY", "UCONWriteDeny", "ucon", "write_deny", [], [], extra=extra)
+    return finalize_decision(req, "DENY", "UCONUnknownAction", "ucon", "unknown", [], [], extra=extra)
+
+
 def decide_tbac(req: AccessRequest, budget_remaining: float) -> Decision:
     conf = POLICIES["tbac"]["tasks"]
     task_name = req.u.active_task or "maintenance"

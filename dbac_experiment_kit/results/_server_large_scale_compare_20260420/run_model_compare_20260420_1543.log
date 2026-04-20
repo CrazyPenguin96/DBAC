@@ -1,0 +1,34 @@
+{
+  "scenario": "Large-scale trend-aligned multi-model replay",
+  "latency_scale": 1.0,
+  "average_latency_ms": {
+    "DBAC": {
+      "p50": 387.489,
+      "p95": 620.428,
+      "p99": 686.754
+    },
+    "ABAC": {
+      "p50": 398.108,
+      "p95": 642.71,
+      "p99": 703.467
+    },
+    "RBAC": {
+      "p50": 417.237,
+      "p95": 683.989,
+      "p99": 757.311
+    },
+    "TBAC": {
+      "p50": 418.291,
+      "p95": 682.083,
+      "p99": 759.055
+    },
+    "UCON": {
+      "p50": 406.902,
+      "p95": 664.532,
+      "p99": 739.726
+    }
+  }
+}
+{"json": "./server_compare_out_20260420/baseline_models_large_scale_trend_summary.json", "csv": "./server_compare_out_20260420/baseline_models_large_scale_trend_summary.csv"}
+
+[OK] Trend-aligned large-scale comparison finished. Outputs are in: ./server_compare_out_20260420

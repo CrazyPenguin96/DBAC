@@ -1,0 +1,34 @@
+{
+  "model": "dbac",
+  "subject": "engineer",
+  "action": "ExportWindow",
+  "trigger": "risk_only",
+  "bootstrap_scenario": "normal",
+  "trigger_scenario": "normal",
+  "sticky_token": "bootstrap",
+  "bootstrap_requests": 1,
+  "post_trigger_requests": 20,
+  "post_trigger_full_successes": 2,
+  "post_trigger_constrained_successes": 0,
+  "post_trigger_non_deny_successes": 2,
+  "post_trigger_denies": 18,
+  "post_trigger_errors": 0,
+  "residual_success_after_revocation": null,
+  "continuous_abuse_successes": 2,
+  "max_consecutive_non_deny_after_trigger": 2,
+  "first_block_delay_ms": 156,
+  "exposure_window_ms": 73,
+  "trigger_ts_ms": 1776582084238,
+  "revocation_ts_ms": null,
+  "revoked_token_hash": null,
+  "bootstrap_reason_counts": {
+    "DBACPermit(U=3.40,B=5.00)": 1
+  },
+  "post_trigger_reason_counts": {
+    "DBACPermit(U=3.40,B=5.00)": 2,
+    "BudgetExceeded": 18
+  },
+  "p50_latency_ms": 27.565,
+  "p95_latency_ms": 36.052,
+  "mean_latency_ms": 28.973
+}

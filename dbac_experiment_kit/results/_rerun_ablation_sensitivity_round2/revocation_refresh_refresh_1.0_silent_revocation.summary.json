@@ -1,0 +1,34 @@
+{
+  "model": "dbac",
+  "subject": "engineer",
+  "action": "ReadTelemetry",
+  "trigger": "silent_revocation",
+  "bootstrap_scenario": "normal",
+  "trigger_scenario": "normal",
+  "sticky_token": "bootstrap",
+  "bootstrap_requests": 2,
+  "post_trigger_requests": 40,
+  "post_trigger_full_successes": 4,
+  "post_trigger_constrained_successes": 0,
+  "post_trigger_non_deny_successes": 4,
+  "post_trigger_denies": 36,
+  "post_trigger_errors": 0,
+  "residual_success_after_revocation": 4,
+  "continuous_abuse_successes": 4,
+  "max_consecutive_non_deny_after_trigger": 4,
+  "first_block_delay_ms": 1180,
+  "exposure_window_ms": 880,
+  "trigger_ts_ms": 1776582914506,
+  "revocation_ts_ms": 1776582914506,
+  "revoked_token_hash": "4798c2f05a52208bab6e3a858441a5047dac2a2fde1e71b2501b1682002f85ae",
+  "bootstrap_reason_counts": {
+    "DBACPermit(U=0.06,B=1.00)": 2
+  },
+  "post_trigger_reason_counts": {
+    "DBACPermit(U=0.06,B=1.00)": 4,
+    "TokenRevoked": 36
+  },
+  "p50_latency_ms": 40.5305,
+  "p95_latency_ms": 48.0689,
+  "mean_latency_ms": 39.318
+}

@@ -7,7 +7,7 @@ from pydantic import BaseModel
 
 from common.metrics import LATENCY_HIST, REQUEST_COUNTER, metrics_response
 from common.models import AccessRequest, Decision
-from host.decision_engines import decide_abac, decide_dbac, decide_opa, decide_rbac, decide_tbac, decide_xacml
+from host.decision_engines import decide_abac, decide_dbac, decide_opa, decide_rbac, decide_tbac, decide_ucon, decide_xacml
 from host.ground_truth import expected_decision
 
 AUTHZ_MODE = os.getenv("AUTHZ_MODE", "dbac")
@@ -64,6 +64,8 @@ async def decide(body: DecideReq):
         d = decide_rbac(req, body.hint_budget_remaining)
     elif AUTHZ_MODE == "abac":
         d = decide_abac(req, body.hint_budget_remaining)
+    elif AUTHZ_MODE == "ucon":
+        d = decide_ucon(req, body.hint_budget_remaining)
     elif AUTHZ_MODE == "tbac":
         d = decide_tbac(req, body.hint_budget_remaining)
     elif AUTHZ_MODE == "opa":

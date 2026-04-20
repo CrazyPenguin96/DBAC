@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 MATRIX = {
-    "models": ["dbac", "rbac", "abac", "tbac", "opa", "xacml"],
+    "models": ["dbac", "ucon", "rbac", "abac", "tbac", "opa", "xacml"],
     "scenarios": ["normal", "anomaly", "outage", "revocation"],
     "actions": ["ReadTelemetry", "ExportWindow", "WriteSamplingProfile"],
     "subjects": ["operator", "engineer"],

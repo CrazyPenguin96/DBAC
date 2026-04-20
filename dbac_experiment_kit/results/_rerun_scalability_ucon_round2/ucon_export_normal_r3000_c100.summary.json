@@ -1,0 +1,23 @@
+{
+  "model": "ucon",
+  "scenario": "normal",
+  "action": "ExportWindow",
+  "subject": "engineer",
+  "requests": 3000,
+  "concurrency": 100,
+  "wall_time_ms": 79148.428,
+  "throughput_rps": 37.903,
+  "success_count": 3000,
+  "error_count": 0,
+  "decision_counts": {
+    "ALLOW": 3000
+  },
+  "reason_counts": {
+    "UCONExportPermit": 3000
+  },
+  "p50_latency_ms": 1874.7039580193814,
+  "p95_latency_ms": 2657.85505414824,
+  "p99_latency_ms": 2979.3675892439205,
+  "mean_latency_ms": 1842.895,
+  "max_latency_ms": 3082.1262079989538
+}

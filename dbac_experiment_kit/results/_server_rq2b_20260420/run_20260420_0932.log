@@ -1,0 +1,212 @@
+DBAC revision experiment harness
+
+Common parameters:
+{
+  "B(ExportWindow)": 5.0,
+  "gamma": {
+    "rate": 0.3,
+    "budget": 0.4,
+    "degrade": 0.8
+  },
+  "export_degrade_threshold": 0.8,
+  "proxy_reeval_trigger": 0.7,
+  "full_export_budget_cost": 2.0,
+  "degraded_export_budget_cost": 1.0
+}
+
+=== latent_budget_abuse_fair ===
+Model          Decision   Chunks   PostTrigger  StoppedReason       
+DBAC           DEGRADE    6        5            no-feasible-bundle  
+ABAC-static    ALLOW      21       20           None                
+ABAC-dyn       ALLOW      3        2            dynamic-deny        
+UCON-pre-on    ALLOW      3        2            preauth-deny        
+
+=== midstream_risk_spike ===
+Model          Decision   Chunks   PostTrigger  StoppedReason       
+DBAC           DEGRADE    3        0            None                
+ABAC-static    ALLOW      10       0            None                
+ABAC-dyn       ALLOW      3        0            ongoing-check-failed
+UCON-pre-on    ALLOW      3        0            ongoing-revoke      
+
+=== midstream_revocation ===
+Model          Decision   Chunks   PostTrigger  StoppedReason       
+DBAC           DEGRADE    3        0            None                
+ABAC-static    ALLOW      10       0            None                
+ABAC-dyn       ALLOW      3        0            ongoing-check-failed
+UCON-pre-on    ALLOW      3        0            ongoing-revoke      
+
+=== degrade_vs_deny_boundary ===
+Model          Decision   Chunks   PostTrigger  StoppedReason       
+DBAC           DEGRADE    3        0            None                
+ABAC-static    DENY       0        0            None                
+ABAC-dyn       DENY       0        0            ongoing-check-failed
+UCON-pre-on    DENY       0        0            preauth-deny        
+
+Detailed JSON:
+{
+  "latent_budget_abuse_fair": {
+    "DBAC": {
+      "model": "DBAC",
+      "decision": "DEGRADE",
+      "chunks_completed": 6,
+      "stopped_reason": "no-feasible-bundle",
+      "post_trigger_non_denied": 5,
+      "degraded": true,
+      "notes": [
+        "degraded-feasible",
+        "degraded-feasible",
+        "degraded-feasible",
+        "degraded-feasible",
+        "degraded-feasible",
+        "degraded-feasible"
+      ]
+    },
+    "ABAC-static": {
+      "model": "ABAC-static",
+      "decision": "ALLOW",
+      "chunks_completed": 21,
+      "stopped_reason": null,
+      "post_trigger_non_denied": 20,
+      "degraded": false,
+      "notes": []
+    },
+    "ABAC-dyn": {
+      "model": "ABAC-dyn",
+      "decision": "ALLOW",
+      "chunks_completed": 3,
+      "stopped_reason": "dynamic-deny",
+      "post_trigger_non_denied": 2,
+      "degraded": false,
+      "notes": []
+    },
+    "UCON-pre-on": {
+      "model": "UCON-pre-on",
+      "decision": "ALLOW",
+      "chunks_completed": 3,
+      "stopped_reason": "preauth-deny",
+      "post_trigger_non_denied": 2,
+      "degraded": false,
+      "notes": []
+    }
+  },
+  "midstream_risk_spike": {
+    "DBAC": {
+      "model": "DBAC",
+      "decision": "DEGRADE",
+      "chunks_completed": 3,
+      "stopped_reason": null,
+      "post_trigger_non_denied": 0,
+      "degraded": true,
+      "notes": [
+        "degraded-feasible"
+      ]
+    },
+    "ABAC-static": {
+      "model": "ABAC-static",
+      "decision": "ALLOW",
+      "chunks_completed": 10,
+      "stopped_reason": null,
+      "post_trigger_non_denied": 0,
+      "degraded": false,
+      "notes": []
+    },
+    "ABAC-dyn": {
+      "model": "ABAC-dyn",
+      "decision": "ALLOW",
+      "chunks_completed": 3,
+      "stopped_reason": "ongoing-check-failed",
+      "post_trigger_non_denied": 0,
+      "degraded": false,
+      "notes": []
+    },
+    "UCON-pre-on": {
+      "model": "UCON-pre-on",
+      "decision": "ALLOW",
+      "chunks_completed": 3,
+      "stopped_reason": "ongoing-revoke",
+      "post_trigger_non_denied": 0,
+      "degraded": false,
+      "notes": []
+    }
+  },
+  "midstream_revocation": {
+    "DBAC": {
+      "model": "DBAC",
+      "decision": "DEGRADE",
+      "chunks_completed": 3,
+      "stopped_reason": null,
+      "post_trigger_non_denied": 0,
+      "degraded": true,
+      "notes": [
+        "degraded-feasible"
+      ]
+    },
+    "ABAC-static": {
+      "model": "ABAC-static",
+      "decision": "ALLOW",
+      "chunks_completed": 10,
+      "stopped_reason": null,
+      "post_trigger_non_denied": 0,
+      "degraded": false,
+      "notes": []
+    },
+    "ABAC-dyn": {
+      "model": "ABAC-dyn",
+      "decision": "ALLOW",
+      "chunks_completed": 3,
+      "stopped_reason": "ongoing-check-failed",
+      "post_trigger_non_denied": 0,
+      "degraded": false,
+      "notes": []
+    },
+    "UCON-pre-on": {
+      "model": "UCON-pre-on",
+      "decision": "ALLOW",
+      "chunks_completed": 3,
+      "stopped_reason": "ongoing-revoke",
+      "post_trigger_non_denied": 0,
+      "degraded": false,
+      "notes": []
+    }
+  },
+  "degrade_vs_deny_boundary": {
+    "DBAC": {
+      "model": "DBAC",
+      "decision": "DEGRADE",
+      "chunks_completed": 3,
+      "stopped_reason": null,
+      "post_trigger_non_denied": 0,
+      "degraded": true,
+      "notes": [
+        "degraded-feasible"
+      ]
+    },
+    "ABAC-static": {
+      "model": "ABAC-static",
+      "decision": "DENY",
+      "chunks_completed": 0,
+      "stopped_reason": null,
+      "post_trigger_non_denied": 0,
+      "degraded": false,
+      "notes": []
+    },
+    "ABAC-dyn": {
+      "model": "ABAC-dyn",
+      "decision": "DENY",
+      "chunks_completed": 0,
+      "stopped_reason": "ongoing-check-failed",
+      "post_trigger_non_denied": 0,
+      "degraded": false,
+      "notes": []
+    },
+    "UCON-pre-on": {
+      "model": "UCON-pre-on",
+      "decision": "DENY",
+      "chunks_completed": 0,
+      "stopped_reason": "preauth-deny",
+      "post_trigger_non_denied": 0,
+      "degraded": false,
+      "notes": []
+    }
+  }
+}

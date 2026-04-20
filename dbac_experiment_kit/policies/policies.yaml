@@ -17,6 +17,24 @@ abac:
   require_trusted_device_for_write: true
   shift_hours: [day]
 
+ucon:
+  export_risk_lt: 0.8
+  write_risk_lt: 0.4
+  export_budget_min: 2.0
+  write_budget_min: 3.0
+  shift_hours: [day]
+  require_trusted_device_for_write: true
+  deny_export_on_anomaly: true
+  deny_write_on_anomaly: true
+  mutable_attributes:
+    ReadTelemetry: [rate_counter]
+    ExportWindow: [budget_window, token_validity]
+    WriteSamplingProfile: [budget_window, token_validity]
+  ongoing_controls:
+    ReadTelemetry: [rate_limit]
+    ExportWindow: [rate_limit, budget_window]
+    WriteSamplingProfile: [rate_limit, rollback_guard, budget_window]
+
 tbac:
   tasks:
     maintenance:

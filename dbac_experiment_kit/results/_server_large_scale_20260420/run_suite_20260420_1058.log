@@ -1,0 +1,97 @@
+{
+  "requests_total": 359829,
+  "throughput_rps_effective": 2998.53,
+  "latency_ms": {
+    "e2e_p50": 0.457,
+    "e2e_p95": 4.878,
+    "e2e_p99": 4.878,
+    "e2e_max": 7.876,
+    "control_service_mean": 0.554,
+    "control_queue_mean": 0.017,
+    "proxy_service_mean": 0.236,
+    "proxy_queue_mean": 0.068
+  },
+  "algorithm1_scalability": {
+    "evaluated_bundles_mean": 19.338,
+    "evaluated_bundles_p95": 256.0,
+    "evaluated_bundles_p99": 256.0,
+    "reeval_count_total": 21997
+  },
+  "decisions_final_data_plane": {
+    "ALLOW": 305049,
+    "DEGRADE": 33178,
+    "DENY": 21602
+  },
+  "final_status": {
+    "allow": 305049,
+    "degraded": 33178,
+    "control_deny": 20955,
+    "reeval_deny": 647
+  }
+}
+{
+  "requests_total": 1439849,
+  "throughput_rps_effective": 7998.65,
+  "latency_ms": {
+    "e2e_p50": 0.457,
+    "e2e_p95": 9.486,
+    "e2e_p99": 11.958,
+    "e2e_max": 32.568,
+    "control_service_mean": 0.879,
+    "control_queue_mean": 0.532,
+    "proxy_service_mean": 0.238,
+    "proxy_queue_mean": 0.491
+  },
+  "algorithm1_scalability": {
+    "evaluated_bundles_mean": 37.353,
+    "evaluated_bundles_p95": 512.0,
+    "evaluated_bundles_p99": 512.0,
+    "reeval_count_total": 87218
+  },
+  "decisions_final_data_plane": {
+    "ALLOW": 1306624,
+    "DEGRADE": 46962,
+    "DENY": 86263
+  },
+  "final_status": {
+    "allow": 1306624,
+    "degraded": 46936,
+    "control_deny": 83546,
+    "reeval_deny": 2717,
+    "rollback_redirect": 26
+  }
+}
+{
+  "requests_total": 599661,
+  "throughput_rps_effective": 4996.2,
+  "latency_ms": {
+    "e2e_p50": 4.743,
+    "e2e_p95": 24.732,
+    "e2e_p99": 35.638,
+    "e2e_max": 75.518,
+    "control_service_mean": 1.523,
+    "control_queue_mean": 2.565,
+    "proxy_service_mean": 0.238,
+    "proxy_queue_mean": 3.612
+  },
+  "algorithm1_scalability": {
+    "evaluated_bundles_mean": 73.055,
+    "evaluated_bundles_p95": 1024.0,
+    "evaluated_bundles_p99": 1024.0,
+    "reeval_count_total": 36294
+  },
+  "decisions_final_data_plane": {
+    "ALLOW": 545109,
+    "DEGRADE": 18662,
+    "DENY": 35890
+  },
+  "final_status": {
+    "allow": 545109,
+    "degraded": 18662,
+    "control_deny": 34785,
+    "reeval_deny": 1101,
+    "budget_exceeded": 4
+  }
+}
+
+[OK] Experiment suite finished. Outputs are in: ./server_out_20260420
